@@ -3,6 +3,7 @@ import {html, useState, useEffect, useMemo} from '../vendor/preact-htm.js';
 import {Icon} from './icons.js';
 import {ui, back, closeOverlay, hideToast} from './nav.js';
 import {pictSVG} from '../data/pict.js';
+import {thumbMarkup} from './anim.js';
 import {exColor} from '../data/exercises.js';
 import {parseIso, fmtShort, fmtNum, round} from '../engine/util.js';
 
@@ -20,8 +21,9 @@ export const IconBtn = ({n, label, onClick, cls}) => html`<button class=${cx('ic
 
 export function Thumb({ex, cls}) {
   const color = ex ? exColor(ex) : 'var(--primary)';
-  return html`<div class=${cx('thumb', cls)} style=${`background:color-mix(in srgb, ${color} 17%, transparent)`}
-    dangerouslySetInnerHTML=${{__html: pictSVG(ex && ex.p, color)}}></div>`;
+  const fig = ex && thumbMarkup(ex);
+  return html`<div class=${cx('thumb', cls, fig && 'fig')} style=${`background:color-mix(in srgb, ${color} 15%, transparent)`}
+    dangerouslySetInnerHTML=${{__html: fig || pictSVG(ex && ex.p, color)}}></div>`;
 }
 
 export function Ring({pct = 0, size = 84, sw = 8, color = 'var(--primary)', track = 'var(--surface3)', children}) {

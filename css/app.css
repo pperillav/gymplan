@@ -10,6 +10,7 @@
   --legs:#4C8DFF;--push:#FF8A3D;--pull:#14B8A6;--core:#F43F5E;--cardio:#A78BFA;
   --shadow:0 8px 28px rgba(0,0,0,.45);--scrim:rgba(4,6,10,.62);
   --r:20px;--r-sm:14px;--nav-h:76px;--top-h:60px;--seg-on:#343B49;
+  --a-fig:#B4BDCC;--a-fig2:#6D788C;--a-hair:#394150;--a-eq:#4D5768;--a-pad:#2A303A;--a-plate:#16191F;--a-plate2:#5F6A7D;--a-cable:#97A1B2;--a-band:#F59E0B;--a-mus:#FF4D5E;--a-floor:#15181D;--a-line:#2A3039;--a-mat:#24324A;--bm-base:#252B35;--bm-off:#363E4C;
   color-scheme:dark;
 }
 :root[data-theme="light"]{
@@ -17,7 +18,7 @@
   --text:#11141A;--text2:#4A5464;--text3:#7C8595;
   --primary:#2F62F5;--primary-strong:#2452D6;--primary-soft:rgba(47,98,245,.10);
   --success-soft:rgba(34,197,94,.13);--warning-soft:rgba(245,158,11,.14);--danger-soft:rgba(244,63,94,.10);--gold-soft:rgba(251,191,36,.18);
-  --shadow:0 6px 22px rgba(17,24,39,.10);--scrim:rgba(15,18,25,.45);--seg-on:#FFFFFF;color-scheme:light;
+  --shadow:0 6px 22px rgba(17,24,39,.10);--scrim:rgba(15,18,25,.45);--seg-on:#FFFFFF;--a-fig:#7E8AA0;--a-fig2:#B7C0CE;--a-hair:#3B4352;--a-eq:#A4ADBB;--a-pad:#4A5260;--a-plate:#2B3038;--a-plate2:#8D97A8;--a-cable:#6B7587;--a-band:#F59E0B;--a-mus:#EF3347;--a-floor:#E8ECF2;--a-line:#D2D8E1;--a-mat:#C8D5EC;--bm-base:#E2E7EE;--bm-off:#C9D1DC;color-scheme:light;
 }
 @media (prefers-color-scheme:light){
   :root[data-theme="system"]{
@@ -25,7 +26,7 @@
     --text:#11141A;--text2:#4A5464;--text3:#7C8595;
     --primary:#2F62F5;--primary-strong:#2452D6;--primary-soft:rgba(47,98,245,.10);
     --success-soft:rgba(34,197,94,.13);--warning-soft:rgba(245,158,11,.14);--danger-soft:rgba(244,63,94,.10);--gold-soft:rgba(251,191,36,.18);
-    --shadow:0 6px 22px rgba(17,24,39,.10);--scrim:rgba(15,18,25,.45);--seg-on:#FFFFFF;color-scheme:light;
+    --shadow:0 6px 22px rgba(17,24,39,.10);--scrim:rgba(15,18,25,.45);--seg-on:#FFFFFF;--a-fig:#7E8AA0;--a-fig2:#B7C0CE;--a-hair:#3B4352;--a-eq:#A4ADBB;--a-pad:#4A5260;--a-plate:#2B3038;--a-plate2:#8D97A8;--a-cable:#6B7587;--a-band:#F59E0B;--a-mus:#EF3347;--a-floor:#E8ECF2;--a-line:#D2D8E1;--a-mat:#C8D5EC;--bm-base:#E2E7EE;--bm-off:#C9D1DC;color-scheme:light;
   }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}

@@ -8,6 +8,7 @@ import {Icon} from '../ui/icons.js';
 import {TopBar, IconBtn, Thumb, Seg, Chip, Stepper, LineChart, Empty, Callout, dec, cx} from '../ui/kit.js';
 import {push, back, toast} from '../ui/nav.js';
 import {ExRow, openNote} from './shared.js';
+import {ExerciseAnim, BodyMap, hasAnim} from '../ui/anim.js';
 
 const GROUPS = [['all', 'Todos'], ['legs', 'Piernas'], ['push', 'Empuje'], ['pull', 'Tirón'], ['core', 'Core'], ['cardio', 'Cardio']];
 const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -72,10 +73,11 @@ export function ExerciseScreen({id}) {
   const m = metrics.some(x => x[0] === metric) ? metric : metrics[0][0];
   const series = (stats.series[m] || []).map(p => ({d: p.d, v: m === 'reps' ? p.v : toUnit(p.v, unit)}));
   return html`<main class="screen"><${TopBar} title=${ex.n} sub=${exMuscleText(ex)}/>
-    <${Thumb} ex=${ex} cls="lg"/>
+    ${hasAnim(ex.id) ? html`<${ExerciseAnim} ex=${ex}/>` : html`<${Thumb} ex=${ex} cls="lg"/>`}
     <div class="chips wrap mt12"><span class="tag primary">${EQUIP[ex.eq]}</span>${muscles.map(([k, f]) => html`<span class=${cx('tag', f >= 1 && 'success')}>${MUSCLES[k].n}${f < 1 ? ' (apoyo)' : ''}</span>`)}
       <span class="tag">${PATTERNS[ex.pat] || ''}</span>${ex.l > 0 && html`<span class="tag gold">Requiere técnica</span>`}</div>
     <div class="mt16"><${Seg} value=${tab} options=${TABS} onChange=${setTab}/></div>
+    ${tab === 'tec' && ex.eq !== 'cardio' && html`<div class="card mt12"><div class="t" style="margin-bottom:6px">Músculos que trabaja</div><${BodyMap} levels=${ex.m}/></div>`}
     ${tab === 'tec' && html`<div class="card mt12">${ex.s && ex.s.length ? html`<ol class="steps">${ex.s.map(s => html`<li>${s}</li>`)}</ol>` : html`<div class="small muted">Sin pasos registrados.</div>`}
         ${ex.e && html`<${Callout} kind="warn" icon="warning"><b>Error común:</b> ${ex.e}</${Callout}>`}
         ${ex.f && html`<${Callout} kind="info" icon="heart"><b>Si te molesta:</b> ${ex.f}</${Callout}>`}</div>

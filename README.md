@@ -14,6 +14,7 @@ Aplicación web instalable (PWA) para planificar y registrar el entrenamiento en
   - los músculos que quiere priorizar.
 
   Con esas respuestas arma una rutina (cuerpo completo, torso/pierna o empuje/tirón/pierna) con 106 ejercicios disponibles.
+- **Técnica animada.** Cada uno de los 106 ejercicios tiene una animación propia del movimiento completo, con la máquina o el implemento, y un mapa de frente y de espalda con los músculos principales y secundarios. Los músculos que trabajan se iluminan durante la contracción.
 - **Registro de cada serie.** Muestra lo que se hizo la vez anterior y permite completar cada serie con un toque. Al marcar una serie arranca el descanso, que avisa con sonido y vibración al terminar. Incluye series de calentamiento, cambio de ejercicio y calculadora de discos.
 - **Progresión automática.** La app sugiere el peso de cada sesión (progresión doble). Cada 6 semanas propone una semana de descarga.
 - **Progreso.**
@@ -44,6 +45,7 @@ No hay cuentas, anuncios ni servidores propios: los datos viven en el almacenami
 |---|---|
 | `js/data/` | Biblioteca de ejercicios, pictogramas y textos |
 | `js/engine/` | Generador de planes, progresión y estadísticas |
+| `js/anim/` | Maniquí animado, equipos y movimientos de cada ejercicio |
 | `js/views/` | Pantallas |
 | `js/ui/` | Componentes, navegación y funciones del teléfono |
 | `js/vendor/` | Preact + htm (sin paso de compilación) |

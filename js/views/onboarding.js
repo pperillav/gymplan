@@ -52,7 +52,7 @@ export function Onboarding() {
       <h1 class="h1" style="font-size:34px">GymPlan</h1>
       <p class="muted" style="margin:0;font-size:16.5px;max-width:320px">Entrena con un plan hecho a tu medida y mira cómo progresas.</p>
       <div class="col" style="gap:12px;margin:18px 0 8px;flex:none;width:100%;max-width:340px">
-        ${[['target', 'Plan según tu objetivo, tu nivel y tu equipo'], ['check', 'Registra cada serie con un toque'], ['trend', 'La app te dice cuándo subir el peso'], ['trophy', 'Récords, gráficas y medidas corporales']]
+        ${[['target', 'Plan según tu objetivo, tu nivel y tu equipo'], ['play', 'Animación de cada ejercicio y músculos que trabaja'], ['check', 'Registra cada serie con un toque'], ['trend', 'La app te dice cuándo subir el peso'], ['trophy', 'Récords, gráficas y medidas corporales']]
           .map(([i, t]) => html`<div class="feat"><div class="li-icon"><${Icon} n=${i} s=${20}/></div><span>${t}</span></div>`)}
       </div>
       ${imported && (imported.workouts > 0 || imported.body > 0) && html`<div class="banner" style="text-align:left;width:100%"><${Icon} n="history"/><div>Encontramos tu historial anterior:

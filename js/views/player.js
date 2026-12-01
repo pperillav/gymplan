@@ -12,6 +12,9 @@ import {Thumb, IconBtn, Stepper, Empty, Callout, dec, cx} from '../ui/kit.js';
 import {push, replace, back, backToRoot, openMenu, openSheet, closeOverlay, confirm, toast} from '../ui/nav.js';
 import {openAlternatives, openNote, openRename, openPlates} from './shared.js';
 import {beep, buzz, primeAudio, shareText} from '../ui/device.js';
+import {BodyMap, heat} from '../ui/anim.js';
+
+const workSets = w => { const c = {}; w.items.forEach(it => { const ex = getEx(it.ex); if (!ex || ex.t === 'c') return; const n = it.sets.filter(s => s.type !== 'w').length; Object.entries(ex.m).forEach(([m, f]) => { c[m] = (c[m] || 0) + n * f; }); }); return c; };
 
 export function Elapsed({start}) {
   const [, tick] = useState(0);
@@ -235,6 +238,7 @@ export function Summary({id, prs = []}) {
       <div class="stat"><div class="v">${prs.length}</div><div class="l">${prs.length === 1 ? 'Récord' : 'Récords'}</div></div></div>
     ${prs.length > 0 && html`<div class="mt12">${prs.map(p => html`<div class="pr"><${Icon} n="trophy" cls="ico"/><div class="col"><div class="t">${exName(p.ex)}</div>
       <div class="small muted">${p.type === 'weight' ? `Peso máximo: ${fmtW(p.value, unit)} (antes ${fmtW(p.prev, unit)})` : `1RM estimado: ${fmtW(p.value, unit)} (antes ${fmtW(p.prev, unit)})`}</div></div></div>`)}</div>`}
+    <div class="card mt12"><div class="t" style="margin-bottom:8px">Músculos trabajados</div><${BodyMap} levels=${heat(workSets(w), 8)} legend=${false} compact/></div>
     <div class="card mt12"><div class="t">¿Qué tan duro fue?</div>
       <div class="chips wrap mt12">${EFFORT.map(e => html`<button class=${cx('chip', w.effort === e.v && 'on')} onClick=${() => updateWorkout(w.id, {effort: e.v})}>${e.n}</button>`)}</div>
       <div class="field mt16" style="margin-bottom:0"><label>Nota</label><textarea placeholder="¿Cómo te sentiste? ¿Algo que ajustar?" value=${note} maxlength="300"

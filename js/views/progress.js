@@ -11,6 +11,7 @@ import {Icon} from '../ui/icons.js';
 import {TopBar, IconBtn, Seg, Bar, BarChart, LineChart, Empty, Section, NumField, Callout, dec, cx} from '../ui/kit.js';
 import {push, back, openSheet, openMenu, closeOverlay, confirm, toast, ui} from '../ui/nav.js';
 import {startRepeat} from './shared.js';
+import {BodyMap, heat} from '../ui/anim.js';
 
 /* ---------- Registrar medidas ---------- */
 function MeasureForm({entry}) {
@@ -51,6 +52,7 @@ function Summary() {
     <div class="card"><div class="t">Volumen por semana</div><div class="xs faint">Peso × repeticiones de tus series efectivas</div>
       <div class="mt12"><${BarChart} data=${ws.map((w, i) => ({l: fmtDM(w.wk), v: w.volume, hl: i === ws.length - 1}))} fmt=${v => { const x = toUnit(v, unit); return x >= 1000 ? fmtNum(x / 1000, 1) + 'k' : fmtNum(x); }}/></div></div>
     <div class="card"><div class="t">Series de esta semana</div><div class="xs faint">Meta para tu nivel: ${lo}–${hi} por músculo</div>
+      <div class="mt12"><${BodyMap} levels=${heat(ms, hi)} legend=${false} compact/></div>
       ${MAJOR.map(m => { const v = Math.round(ms[m] || 0); return html`<div class="vol-row"><span>${MUSCLES[m].n}</span><${Bar} pct=${v / hi * 100} color=${v >= lo ? 'var(--success)' : 'var(--primary)'}/><b>${v}</b></div>`; })}</div>
     ${fz && html`<div class="card row"><div class="li-icon" style=${fz.pct >= 0 ? 'color:var(--success);background:var(--success-soft)' : 'color:var(--warning);background:var(--warning-soft)'}><${Icon} n=${fz.pct >= 0 ? 'trend' : 'arrowDown'}/></div>
       <div class="col"><div class="t">Fuerza ${fz.pct >= 0 ? '+' : ''}${fmtNum(fz.pct, 1)} %</div><div class="small muted">1RM estimado en tus básicos: últimas 2 semanas frente a las 4 anteriores</div></div></div>`}

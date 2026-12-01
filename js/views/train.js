@@ -10,6 +10,8 @@ import {Icon} from '../ui/icons.js';
 import {TopBar, IconBtn, Section, Bar, Stepper, Empty, cx} from '../ui/kit.js';
 import {push, openMenu, openSheet, closeOverlay, confirm, toast} from '../ui/nav.js';
 import {startDay, ExRow, ROLE, openAlternatives, openRename} from './shared.js';
+import {BodyMap, heat} from '../ui/anim.js';
+const daySets = day => { const c = {}; day.items.forEach(it => { const ex = getEx(it.ex); if (!ex || ex.t === 'c') return; Object.entries(ex.m).forEach(([m, f]) => { c[m] = (c[m] || 0) + it.sets * f; }); }); return c; };
 
 const repsText = it => it.role === 'cardio' ? `${it.min || (it.reps && it.reps[0]) || 15} min` : `${it.sets} × ${it.reps ? (it.reps[0] === it.reps[1] ? it.reps[0] : it.reps[0] + '–' + it.reps[1]) : '—'}${getEx(it.ex) && getEx(it.ex).t === 't' ? ' s' : ''}`;
 export {repsText};
@@ -86,6 +88,8 @@ export function DayScreen({dayId}) {
     })}</div>
     <button class="btn tonal block" onClick=${() => push('picker', {mode: 'day', dayId})}><${Icon} n="plus"/>Agregar ejercicios</button>
     <p class="xs faint" style="text-align:center;margin-top:14px">Toca un ejercicio para cambiarlo, ajustarlo o quitarlo.</p>
+    <div class="card mt16"><div class="t">Músculos que trabajas este día</div><div class="xs faint" style="margin-bottom:8px">Más intenso = más series</div>
+      <${BodyMap} levels=${heat(daySets(day), 8)} legend=${false} compact/></div>
     <div class="pick"><button class="btn primary block" style="box-shadow:var(--shadow)" onClick=${() => startDay(dayId)}><${Icon} n="play" s=${20}/>Empezar ${day.name}</button></div>
   </main>`;
 }

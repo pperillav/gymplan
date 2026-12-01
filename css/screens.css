@@ -169,3 +169,19 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .empty{text-align:center;padding:36px 16px;color:var(--text2)}
 .empty .ei{width:64px;height:64px;border-radius:20px;background:var(--surface2);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;color:var(--text3)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* animación del ejercicio y mapa de músculos */
+.anim{position:relative;border-radius:24px;overflow:hidden;background:var(--surface);border:1px solid var(--outline);cursor:pointer;user-select:none}
+:root[data-theme="light"] .anim{border-color:transparent;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:light){:root[data-theme="system"] .anim{border-color:transparent;box-shadow:var(--shadow)}}
+.anim-svg svg{display:block;width:100%;height:auto;aspect-ratio:240/214}
+.anim-hint{position:absolute;left:14px;top:12px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--text3)}
+.anim-ctl{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--surface3) 85%,transparent);color:var(--text);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.bodymap svg{display:block;width:100%;max-width:330px;height:auto;margin:0 auto}
+.bodymap.compact svg{max-width:220px}
+.legend{display:flex;flex-direction:column;gap:4px;align-items:center;font-size:12.5px;color:var(--text2);margin-top:8px;text-align:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--a-mus);margin-right:6px;vertical-align:-1px}
+.legend i.sec{opacity:.5}
+.thumb svg{width:100%;height:100%}
+.thumb.fig svg{width:100%;height:100%}
+.thumb.fig{overflow:hidden}
