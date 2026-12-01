@@ -6,7 +6,7 @@ import {generatePlan, dayMinutes, dayMuscles, splitFor} from '../engine/generato
 import {Icon} from '../ui/icons.js';
 import {cx, Switch, Seg, NumField, Chip} from '../ui/kit.js';
 import {pushStep, back, clearSteps} from '../ui/nav.js';
-import {fromUnit, toUnit, round} from '../engine/util.js';
+import {fromUnit, toUnit, round, pl} from '../engine/util.js';
 
 const ORDER = ['welcome', 'goal', 'level', 'days', 'place', 'focus', 'body', 'build', 'ready'];
 const DURATIONS = [30, 45, 60, 75, 90];
@@ -55,7 +55,8 @@ export function Onboarding() {
         ${[['target', 'Plan según tu objetivo, tu nivel y tu equipo'], ['check', 'Registra cada serie con un toque'], ['trend', 'La app te dice cuándo subir el peso'], ['trophy', 'Récords, gráficas y medidas corporales']]
           .map(([i, t]) => html`<div class="feat"><div class="li-icon"><${Icon} n=${i} s=${20}/></div><span>${t}</span></div>`)}
       </div>
-      ${imported && html`<div class="banner" style="text-align:left;width:100%"><${Icon} n="history"/><div>Encontramos tu historial anterior: <b>${imported.workouts} entrenamientos</b>. Se conserva al crear tu plan.</div></div>`}
+      ${imported && (imported.workouts > 0 || imported.body > 0) && html`<div class="banner" style="text-align:left;width:100%"><${Icon} n="history"/><div>Encontramos tu historial anterior:
+        <b>${[imported.workouts > 0 && `${imported.workouts} ${pl(imported.workouts, 'entrenamiento', 'entrenamientos')}`, imported.body > 0 && `${imported.body} ${pl(imported.body, 'registro de medidas', 'registros de medidas')}`].filter(Boolean).join(' y ')}</b>. Se conserva al crear tu plan.</div></div>`}
     </div>
     <button class="btn primary block" onClick=${() => go('goal')}>Crear mi plan</button>
     <p class="xs faint" style="text-align:center;margin:12px 0 0">Sin cuentas ni anuncios. Tus datos se guardan solo en este teléfono.</p>`;
