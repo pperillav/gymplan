@@ -2,7 +2,7 @@
 import {store} from '../store.js';
 import {refresh, toast} from './nav.js';
 
-export const VERSION = '6.0.1';
+export const VERSION = '6.0.2';
 
 let actx = null;
 export function primeAudio() {

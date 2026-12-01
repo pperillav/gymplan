@@ -1,8 +1,8 @@
-/* Service worker de GymPlan · versión 6.0.1
+/* Service worker de GymPlan · versión 6.0.2
    La app funciona sin conexión. Cuando se publica una versión nueva, la app la descarga en segundo plano
    y muestra "Hay una versión nueva"; al tocar Actualizar se recarga. Los datos del teléfono no se tocan.
    Este archivo lo genera tools/build.py. */
-const VERSION = '6.0.1';
+const VERSION = '6.0.2';
 const CACHE = 'gymplan-v' + VERSION;
 const SHELL = [
   "./",

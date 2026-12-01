@@ -30,7 +30,8 @@ function applyTheme(theme) {
 
 function App() {
   const [, force] = useReducer(x => x + 1, 0);
-  useEffect(() => { const a = subscribe(force), b = onUI(force); media.addEventListener('change', force); return () => { a(); b(); }; }, []);
+  /* Suscripción síncrona: ningún aviso (por ejemplo, de actualización) se pierde antes del primer pintado */
+  useLayoutEffect(() => { const a = subscribe(force), b = onUI(force); media.addEventListener('change', force); force(); return () => { a(); b(); }; }, []);
   const st = store.state;
   applyTheme(st.settings.theme);
   useEffect(() => { keepAwake(!!(st.active && st.settings.keepAwake)); }, [!!st.active, st.settings.keepAwake]);
